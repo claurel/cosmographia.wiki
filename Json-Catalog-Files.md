@@ -1,15 +1,14 @@
 #summary A description of the JSON catalog file format for Cosmographia
 
-= Introduction =
+# Introduction
 
 Cosmographia's native catalog files are stored in JSON (JavaScript Object Notation.) The very simple syntax of JSON is described at http://www.json.org/
 
-= Example =
+# Example
 
 Here's a complete catalog file containing a single object.
 
-{{{
-{
+    {
      "version": "1.0",
      "name": "Cassini Solstice Mission",
 
@@ -32,22 +31,19 @@ Here's a complete catalog file containing a single object.
           }
         }
     ]
-}
-}}}
+    }
 
-= Units =
+# Units
 
 Many numeric properties can be written as strings with a unit suffix. The default units are assumed when the suffix is omitted (such as when the value of the property as a floating point literal.)
 
 Examples:
 
-{{{
     semiMajorAxis : 1.52098e8
     semiMajorAxis : "1.52098e8 km"
     semiMajorAxis : "1 au"
-}}}
 
-= Dates =
+# Dates
 
 Dates may be specified as Julian day numbers or as ISO 8601 date and time strings. Some examples:
  * "2000-01-01 12:00:00"
@@ -56,28 +52,27 @@ Dates may be specified as Julian day numbers or as ISO 8601 date and time string
 
 Dates are by default interpreted in the TDB time system; as of 2014, this is 67 seconds ahead of UTC. To specify a date in UTC, the date string may be suffixed with 'UTC', e.g. "2014-01-21 10:12:00 UTC". The suffix 'TDB' is also valid in a date string; while it doesn't alter the default behavior, it may be added to clarify that that the time system in use is TDB.
 
-= Catalog File Properties =
+# Catalog File Properties
 
  * version - version number of the catalog file (always 1.0 for now)
  * name - name of the catalog
  * require - a list of other catalog files that must be loaded first
  * items - an array of catalog file objects (for now, bodies and visualizers)
 
-== require ==
+## require
 
-{{{
-   "require" :
-    [
-        "sun.json",
-        "mercury.json",
-        "venus.json",
-        "earth.json"
-    ]
-}}}
+    "require" :
+     [
+         "sun.json",
+         "mercury.json",
+         "venus.json",
+         "earth.json"
+     ]
+
 
 The catalog files in the require list will be loaded in the specified order. Files that have already been loaded will not be loaded again. The files in the require list will be loaded from the same directory as the current catalog file.
 
-= Body properties =
+# Body properties
 
 A body is identified by setting the value of type to "body"; this is the value assumed when the type isn't listed, so it may be omitted.
 
@@ -95,20 +90,18 @@ The default values for arc properties are:
  * trajectory - FixedPoint, at the origin
  * rotationModel - Fixed, identity rotation
 
-= Geometry types =
+# Geometry types
 
-== Mesh ==
+## Mesh
 
-{{{
- "geometry" :
-{
-     "type" : "Mesh",
+    "geometry" :
+    {
+      "type" : "Mesh",
       "size" : "4.2 km",
       "source" : "models/asteroid.3ds",
       "meshRotation" : [ 1, 0, 0, 0 ],
       "meshOffset" : [ 0, 0, 0 ]
-}
-}}}
+    }
 
 The size of the mesh can be specified in two ways. If the _size_ property is present, the mesh will be scaled to fit into a sphere of that radius. Otherwise, the size of the mesh is determined by the coordinates of the vertices in the mesh file. If the _scale_ property is present, the mesh's coordinates will be scaled by that factor. If the units of the mesh file are meters, the value of _scale_ should be 0.001.
 
