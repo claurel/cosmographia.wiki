@@ -1,4 +1,4 @@
-#summary A description of the JSON catalog file format for Cosmographia
+#A description of the JSON catalog file format for Cosmographia
 
 # Introduction
 
@@ -109,7 +109,7 @@ meshRotation can be used to orient a mesh with respect to its coordinate system.
 
 meshOffset moves the mesh with respect to the local origin defined by the reference frame and trajectory. This is useful when the mesh geometry isn't centered at the desired point, and you need to reposition it without editing the mesh file.
 
-== Globe ==
+## Globe 
 
  * radius
  * radii - 3-vector; may be provided instead of radius for non-spherical bodies
@@ -120,6 +120,7 @@ meshOffset moves the mesh with respect to the local origin defined by the refere
  * specularColor - color
  * emissive - boolean
 
+```
 {{{
 "geometry" :
 {
@@ -128,11 +129,13 @@ meshOffset moves the mesh with respect to the local origin defined by the refere
     "baseMap" : "textures/mars.jpg"
 }
 }}}
+```
 
-== Axes ==
+## Axes 
 
-== Sensor ==
+## Sensor 
 
+```
 {{{
 "geometry" :
 {
@@ -147,11 +150,13 @@ meshOffset moves the mesh with respect to the local origin defined by the refere
     "gridOpacity" : 0.3
 }
 }}}
+```
 
-== KeplerianSwarm ==
+## KeplerianSwarm
 
 This is a specialized geometry type used for representing large numbers of points in Keplerian orbits. The only data file format currently supported is _astorb_, which is used for Ted Bowell's minor planet catalogs and described completely at http://www.naic.edu/~nolan/astorb.html 
 
+```
 {{{
 "geometry" :
 {
@@ -163,11 +168,13 @@ This is a specialized geometry type used for representing large numbers of point
     "opacity" : 0.5
 }
 }}}
+```
 
-== ParticleSystem ==
+## ParticleSystem
 
 An example is given below, but check the separate [ParticleSystem Particle Systems] page.
 
+```
 {{{
 "geometry" :
 {
@@ -192,11 +199,12 @@ An example is given below, but check the separate [ParticleSystem Particle Syste
    ]
 }
 }}}
+```
 
-= Trajectory Types =
+# Trajectory Types
 
-== Fixed Point ==
-
+## Fixed Point
+```
 {{{
 "trajectory" :
 {
@@ -204,24 +212,24 @@ An example is given below, but check the separate [ParticleSystem Particle Syste
     "position" : [ 0.1, 0.2, 0.3 ]
 }
 }}}
-
+```
 A FixedPoint trajectory specifies a fixed position within the trajectory frame. The components of position are in kilometers.
 
-== Fixed Spherical ==
-
+## Fixed Spherical
+```
 {{{
     "type" : "FixedSpherical",
     "latitude" :  47.5,
     "longitude" : -122.5,
     "radius" : 6378.3
 }}}
-
+```
 Similar to FixedPoint, a FixedSpherical trajectory specifies a constant position within the body's reference frame. Latitude and longitude are given in degrees, and radius has default units of kilometers. All three values must be provided.
 
 Note that FixedSpherical has no notion of the IAU defined planetographic coordinate systems. It works as expected for placing objects on the surfaces of planets except for retrograde rotators, where north and south are reversed.
 
-== Keplerian ==
-
+## Keplerian
+```
 {{{
 "trajectory" :
 {
@@ -236,9 +244,9 @@ Note that FixedSpherical has no notion of the IAU defined planetographic coordin
     "meanAnomaly"         : 230.6845245681190
 }
 }}}
-
-== Builtin ==
-
+```
+## Builtin
+```
 {{{
 "trajectory" :
 {
@@ -246,11 +254,11 @@ Note that FixedSpherical has no notion of the IAU defined planetographic coordin
     "name" : "Mars"
 }
 }}}
-
-== Interpolated States ==
+```
+## Interpolated States
 
 Trajectory given by a list of time-tagged state vectors stored in a separate file. See the InterpolatedStates page for details on state vector files.
-
+```
 {{{
 "trajectory" :
 {
@@ -258,12 +266,12 @@ Trajectory given by a list of time-tagged state vectors stored in a separate fil
     "source" : "cassini-solstice.xyzv"
 }
 }}}
+```
 
-
-== Chebyshev Polynomials ==
+## Chebyshev Polynomials
 
 Trajectory is loaded from a binary data file containing Chebyshev polynomial coefficients.
-
+```
 {{{
 "trajectory" :
 {
@@ -271,12 +279,12 @@ Trajectory is loaded from a binary data file containing Chebyshev polynomial coe
     "source": "saturn.cheb"
 }
 }}}
+```
 
-
-== Linear Combination ==
+## Linear Combination
 
 A linear combination trajectory is the weighted sum of two other trajectories. It is used in Cosmographia's default Solar System files convert barycentric orbit definitions to planet-centered.
-
+```
 {{{
 "trajectory" :
 {
@@ -295,9 +303,9 @@ A linear combination trajectory is the weighted sum of two other trajectories. I
     ]
 }
 }}}
-
-== TLE ==
-
+```
+## TLE
+```
 {{{
 "trajectory" :
 {
@@ -308,13 +316,13 @@ A linear combination trajectory is the weighted sum of two other trajectories. I
     "source" : "http://celestrak.com/NORAD/elements/visual.txt"
 }
 }}}
+```
+# Rotation Model Types
 
-= Rotation Model Types =
-
-== Fixed ==
+## Fixed 
 
 Defines a rotation that doesn't change over time (within the object's body frame). The orientation is specified as a quaternion. For hand-edited catalog files, it is generally easier to use the FixedEuler rotation model.
-
+```
 {{{
 "rotationModel" :
 {
@@ -322,8 +330,8 @@ Defines a rotation that doesn't change over time (within the object's body frame
     "quaternion" : [ 0.73305, -0.68017, 0.0, 0.0 ]
 }
 }}}
-
-== FixedEuler ==
+```
+## FixedEuler
 
 A fixed rotation built from a sequence of rotations about the principal axes.
 
@@ -332,7 +340,7 @@ A fixed rotation built from a sequence of rotations about the principal axes.
 
 The example below rotates an object in the Earth-fixed frame so that it is aligned with Earth's magnetic
 axis:
-
+```
 {{{
 "rotationModel" :
 {
@@ -341,9 +349,9 @@ axis:
     "angles" : [ 287.781, 9.985 ]
 }
 }}}
-
-== Builtin ==
-
+```
+## Builtin
+```
 {{{
 "rotationModel" :
 {
@@ -351,9 +359,9 @@ axis:
     "name" : "IAU Moon"
 }
 }}}
-
-== Uniform ==
-
+```
+## Uniform
+```
 {{{
 "rotationModel" :
 {
@@ -365,11 +373,11 @@ axis:
     "epoch": "2001-05-26T19:30:00"
 }
 }}}
-
+```
 The only required property is period. The angle properties all default to zero, and the default epoch is J2000.0.
 
-== Interpolated ==
-
+## Interpolated
+```
 {{{
 "rotationModel" :
 {
@@ -377,24 +385,26 @@ The only required property is period. The angle properties all default to zero, 
     "source" : "attitude.q"
 }
 }}}
-
+```
  * source - name of a file containing a list of time-tagged quaternions representing orientations
  * compatibility - if set to the string "celestia", the quaternions are converted to Celestia's conventions for orientation.
 
-= Frame Types =
+# Frame Types
 
-== Inertial ==
+## Inertial
 
 Built-in inertial frames can be specified by providing the name of the frame:
+```
 {{{
 "trajectoryFrame" : "EclipticJ2000"
 }}}
-
-They can also be specified using the slightly more verbose obect syntax:
+```
+They can also be specified using the slightly more verbose object syntax:
+```
 {{{
 "trajectoryFrame" : { "type": "EclipticJ2000" }
 }}}
-
+```
 The second syntax is more consistent with the style used for describing non-inertial frames.
 
 The available inertial frames are:
@@ -403,8 +413,8 @@ The available inertial frames are:
  * EclipticJ2000
  * EquatorB1950
 
-== BodyFixed ==
-
+## BodyFixed
+```
 {{{
 "bodyFrame" :
 {
@@ -412,9 +422,9 @@ The available inertial frames are:
     "body" : "CubeSat"
 }
 }}}
-
-== TwoVector ==
-
+```
+## TwoVector
+```
 {{{
 "bodyFrame" :
 {
@@ -435,11 +445,11 @@ The available inertial frames are:
     }
 }
 }}}
-
-= Arcs =
+```
+# Arcs
 
 The arcs property can be used to create bodies with complex trajectories with multiple reference frames. For example, a rocket may defined with two arcs: one pre-launch arc, where it is at a fixed position in an Earth-fixed frame, and a flight arc where the trajectory is given in an inertial frame.
-
+```
 {{{
 {
     "name" : "Huygens",
@@ -479,24 +489,25 @@ The arcs property can be used to create bodies with complex trajectories with mu
      }
 }
 }}}
-
-= Label Properties =
+```
+# Label Properties
 
  * color - the color of the label (defaults to white)
  * fadeSize - controls the distance at which the label is hidden
 
 Example:
+```
 {{{
 "label" :
 {
     "color" : "#ff0000"
 }
 }}}
-
+```
 Cosmographia automatically hides some labels in order to avoid drawing too much clutter onscreen. For example, the labels for moons are not shown when the camera is positioned far away from the planet they orbit. The default fadeSize for an object is the approximate radius of a sphere that contains its trajectory. To delay fading, set fadeSize to a value larger than the objects mean distance to its central body.
 
 
-= Trajectory Plot Properties =
+# Trajectory Plot Properties
 
 It is possible to control the appearance of the plot of a body's trajectory.
 
@@ -506,6 +517,7 @@ It is possible to control the appearance of the plot of a body's trajectory.
  * fade - a value between 0 and 100 giving the fraction of the orbit over which the fade from opaqe to transparent occurs; defaults to 0, indicating no fading
 
 Example:
+```
 {{{
 "trajectoryPlot" :
 {
@@ -515,3 +527,4 @@ Example:
      "lead" : 0.1
 }
 }}}
+```
